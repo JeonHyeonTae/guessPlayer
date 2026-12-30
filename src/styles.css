@@ -3679,6 +3679,10 @@ body.light-theme .rules-modal .play-guide-example { --guide-border: #d2dae8; --g
 .first-guess-tip { max-width: 520px; margin: 24px auto; padding: 0 16px; color: #a7b0c6; font-size: 13px; line-height: 1.8; text-align: center; }
 body.light-theme .first-guess-tip { color: #526078; }
 .app > .game-ad { margin-top: 36px; }
+.landing > .setup-ad { max-width: 900px; margin: 24px auto 0; }
+/* Before the first guess the page scrolls, so the banner never pushes the clue card out of reach. */
+.app:has(> .home-guide) { height: auto; min-height: 100dvh; overflow: visible; }
+@media (max-width: 600px) { .app > .home-guide { order: 4; } }
 .app > .game-ad:has(.adsbygoogle) { margin-top: 160px; }
 .landing > .site-footer { margin-top: 24px; padding: 16px 0 0; border-top: 0; }
 .site-footer nav { justify-content: center; }

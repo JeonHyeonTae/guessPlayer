@@ -975,6 +975,7 @@ function GameApp() {
           </button>
           {message && <div className="notice">{t(message)}</div>}
         </section>
+        <AdSenseBanner className="setup-ad" teams={selectedTeams} />
         <section
           className="home-guide"
           aria-label={locale === "en" ? "How guess clues work" : "추측 단서 예시"}
@@ -1211,6 +1212,7 @@ function GameApp() {
           </div>
         </div>
       </section>
+      {meta && <AdSenseBanner className="game-ad" teams={gameTeams} />}
       {guesses.length === 0 && (
         <section
           className="home-guide"
@@ -1219,12 +1221,6 @@ function GameApp() {
           <ClueExample en={locale === "en"} />
         </section>
       )}
-      {guesses.length > 0 && meta && (
-          <AdSenseBanner
-            className="game-ad"
-            teams={gameTeams}
-          />
-        )}
       <SiteFooter />
       {isRulesOpen && <RulesModal onClose={() => setIsRulesOpen(false)} />}
       {answer && isAnswerModalOpen && (
