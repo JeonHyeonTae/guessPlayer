@@ -1432,33 +1432,6 @@ body.light-theme .result-copy:hover {
 .hero {
   padding-top: 44px;
 }
-.daily-update {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(circle at 85% 20%, #354891 0, transparent 30%), #0b1020;
-}
-.daily-update section {
-  max-width: 620px;
-}
-.daily-update h1 {
-  margin: 0;
-  font:
-    400 clamp(36px, 6vw, 60px)/1.12 "Black Han Sans",
-    sans-serif;
-  letter-spacing: -0.05em;
-}
-.daily-update section > p:last-child {
-  margin: 20px 0 0;
-  color: #a7b0c6;
-}
-@media (max-width: 600px) {
-  .daily-update h1 {
-    font-size: clamp(34px, 10vw, 48px);
-  }
-}
 @media (max-width: 600px) {
   .hero {
     padding-top: 32px;
@@ -3566,7 +3539,6 @@ body.light-theme .language-toggle { border-color: #c8d1e0; color: #33415d; backg
 .app .header-actions .rules-button,
 .app .header-actions .theme-toggle { position: relative; top: auto; right: auto; }
 .app .header-actions { flex: none; }
-.daily-update .language-toggle { right: 24px; }
 .landing { padding-top: 86px; padding-bottom: 32px; }
 .share-button.copied,
 body.light-theme .share-button.copied { border-color: #78d49b; background: #1c7549; color: #fff; }

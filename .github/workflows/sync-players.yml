@@ -1,0 +1,31 @@
+name: Sync players
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 04:17 Asia/Seoul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync-players
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run sync-players
+      - run: npm test
+      - name: Commit updated roster
+        run: |
+          git diff --quiet -- src/data/players.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 선수 명단 갱신" -- src/data/players.json
+          git pull --rebase # the admin page may have committed meanwhile
+          git push

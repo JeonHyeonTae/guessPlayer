@@ -10,7 +10,6 @@ import {
   handName,
   playerName,
   localizedPath,
-  isDailyUpdateWindow,
   formatRosterDate,
   type Locale,
   type TranslationKey,
@@ -468,7 +467,6 @@ function GameApp() {
   const [rosterPlayers, setRosterPlayers] = useState<RosterPlayer[]>([]);
   const [isRosterLoading, setIsRosterLoading] = useState(false);
   const [rosterError, setRosterError] = useState<TranslationKey | null>(null);
-  const [isUpdateWindow, setIsUpdateWindow] = useState(isDailyUpdateWindow);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isShareCopied, setIsShareCopied] = useState(false);
   const [isShareMenuOpen, setIsShareMenuOpen] = useState(false);
@@ -497,7 +495,6 @@ function GameApp() {
   const submittingRef = useRef(false);
   const gameVersionRef = useRef(0);
   const homeStartRequestedRef = useRef(false);
-  const wasUpdateWindowRef = useRef(isDailyUpdateWindow());
   const finished = Boolean(answer);
   const resultGrid = useMemo(
     () =>
@@ -622,7 +619,7 @@ function GameApp() {
     } catch {
       if (gameVersion === gameVersionRef.current)
         setMessage(
-          "새 게임을 시작하지 못했습니다. 백엔드 연결을 확인해주세요.",
+          "새 게임을 시작하지 못했습니다. 잠시 후 다시 시도해주세요.",
         );
     } finally {
       setIsStartingGame(false);
@@ -696,18 +693,6 @@ function GameApp() {
   }
 
   useEffect(() => {
-    const updateAvailability = () => {
-      const shouldBlock = isDailyUpdateWindow();
-      if (!shouldBlock && wasUpdateWindowRef.current) window.location.reload();
-      wasUpdateWindowRef.current = shouldBlock;
-      setIsUpdateWindow(shouldBlock);
-    };
-    updateAvailability();
-    const timer = window.setInterval(updateAvailability, 10_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
     if (!gameId) {
       setMeta(null);
       return;
@@ -777,7 +762,6 @@ function GameApp() {
       !isHomePath() ||
       gameId ||
       teamOptions.length === 0 ||
-      isUpdateWindow ||
       homeStartRequestedRef.current
     )
       return;
@@ -793,7 +777,7 @@ function GameApp() {
       "REGULAR",
       matchingTeams.length > 0 ? matchingTeams : teamOptions,
     );
-  }, [gameId, teamOptions, isUpdateWindow]);
+  }, [gameId, teamOptions]);
 
   useEffect(() => {
     if (!canSearch || !mode || !isSearchFocused) {
@@ -856,7 +840,7 @@ function GameApp() {
       rows.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
-  }, [mode, isUpdateWindow]);
+  }, [mode]);
 
   useEffect(() => {
     activePlayerRef.current?.scrollIntoView({ block: "nearest" });
@@ -888,22 +872,6 @@ function GameApp() {
     window.addEventListener("keydown", closeRulesOnEscape);
     return () => window.removeEventListener("keydown", closeRulesOnEscape);
   }, [isRulesOpen]);
-
-  if (isUpdateWindow)
-    return (
-      <main className="daily-update">
-        <LanguageToggle />
-        <section>
-          <p className="eyebrow">DAILY ROSTER UPDATE</p>
-          <h1>{t("선수단 정보를 업데이트하고 있습니다.")}</h1>
-          <p>
-            {t(
-              "매일 새벽 4:00~4:05에는 최신 선수 정보 반영을 위해 잠시 이용할 수 없습니다.",
-            )}
-          </p>
-        </section>
-      </main>
-    );
 
   if (isSetupPath())
     return (

@@ -15,7 +15,7 @@ const teamBySegment = {
 function htmlFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const path = join(dir, entry.name)
-    return entry.isDirectory() ? htmlFiles(path) : path.endsWith('/index.html') ? [path] : []
+    return entry.isDirectory() ? htmlFiles(path) : entry.name === 'index.html' ? [path] : []
   })
 }
 

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { resolveLocale, localizedPath, playerName, playerHashtag, teamName, positionName, handName, isDailyUpdateWindow, formatRosterDate } from '../src/i18n-core.ts'
+import { resolveLocale, localizedPath, playerName, playerHashtag, teamName, positionName, handName, formatRosterDate } from '../src/i18n-core.ts'
 
 const homePaths = [['/', 'ko'], ['/index.html', 'ko'], ['/en', 'en'], ['/en/', 'en'], ['/en/index.html', 'en']]
 const setupPaths = [['/new', 'ko'], ['/new/', 'ko'], ['/en/new', 'en'], ['/en/new/', 'en']]
@@ -115,12 +115,7 @@ test('legacy responses keep a visible player name and result hashtags never cont
   assert.equal(playerHashtag({ name: '오닐', nameEn: "O’Neil-Smith Jr." }, 'en'), '#ONeilSmithJr')
 })
 
-test('maintenance applies at 04:00–04:05 in Korea, regardless of client timezone', () => {
-  assert.equal(isDailyUpdateWindow(new Date('2026-09-08T18:59:59Z')), false)
-  assert.equal(isDailyUpdateWindow(new Date('2026-09-08T19:00:00Z')), true)
-  assert.equal(isDailyUpdateWindow(new Date('2026-09-08T19:04:59Z')), true)
-  assert.equal(isDailyUpdateWindow(new Date('2026-09-08T19:05:00Z')), false)
-  assert.equal(isDailyUpdateWindow(new Date('2026-09-08T04:02:00Z')), false)
+test('roster dates follow the display language', () => {
   assert.equal(formatRosterDate('2026-09-08', 'en'), 'Sep 8, 2026')
   assert.equal(formatRosterDate('2026-09-08', 'ko'), '2026.09.08')
   assert.equal(formatRosterDate(null, 'en'), 'Not synced yet')

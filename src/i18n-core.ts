@@ -78,11 +78,6 @@ export function localizedPath(path: string, locale: Locale) {
   return `${url.pathname}${url.search}${url.hash}`
 }
 
-export function isDailyUpdateWindow(now = new Date()) {
-  const seoul = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now)
-  return seoul.find(part => part.type === 'hour')?.value === '04' && Number(seoul.find(part => part.type === 'minute')?.value) < 5
-}
-
 export function formatRosterDate(value: string | null, locale: Locale) {
   if (!value) return locale === 'ko' ? '동기화 전' : 'Not synced yet'
   if (locale === 'ko') return value.replaceAll('-', '.')
@@ -147,14 +142,12 @@ export const english = {
   '로딩 중…': 'Loading…',
   '게임을 선택해주세요.': 'Choose your game settings.',
   '한 개 이상의 구단을 선택해주세요.': 'Choose at least one team.',
-  '새 게임을 시작하지 못했습니다. 백엔드 연결을 확인해주세요.': 'Could not start a game. Please try again shortly.',
+  '새 게임을 시작하지 못했습니다. 잠시 후 다시 시도해주세요.': 'Could not start a game. Please try again shortly.',
   '정답입니다!': 'You got it!',
   '아쉽지만, 이번 문제는 여기까지예요.': 'That’s the end of this round.',
   '추리 요청에 실패했습니다. 잠시 후 다시 시도해주세요.': 'Could not submit your guess. Please try again.',
   '선수 명단을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.': 'Could not load the roster. Please try again.',
   '구단 목록을 불러오지 못했습니다.': 'Could not load the teams. Please try again.',
-  '선수단 정보를 업데이트하고 있습니다.': 'Updating player rosters.',
-  '매일 새벽 4:00~4:05에는 최신 선수 정보 반영을 위해 잠시 이용할 수 없습니다.': 'The game pauses daily from 4:00–4:05 AM Korea Standard Time (UTC+9) while player information is updated.',
   '라이트 모드': 'Light mode',
   '다크 모드': 'Dark mode',
   '한국 프로야구': 'Know your baseball?',
